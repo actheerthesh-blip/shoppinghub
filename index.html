@@ -548,6 +548,201 @@
             }
         }
 
+        /* Login Modal Styles */
+        .login-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .login-modal.show {
+            display: flex;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 400px;
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 10px;
+            box-shadow: 0 8px 30px var(--shadow);
+            animation: slideIn 0.5s ease;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .login-title {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .login-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .login-form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .login-form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .login-form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            font-size: 1rem;
+            color: var(--text-primary);
+            background: var(--bg-secondary);
+            transition: border-color 0.3s ease, background 0.3s ease;
+            font-family: inherit;
+        }
+
+        .login-form-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: var(--card-bg);
+            box-shadow: 0 0 0 3px rgba(61, 156, 228, 0.1);
+        }
+
+        .login-form-input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .login-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+
+        .remember-me input[type="checkbox"] {
+            cursor: pointer;
+        }
+
+        .forgot-password {
+            color: var(--accent);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-size: 0.9rem;
+        }
+
+        .forgot-password:hover {
+            color: var(--accent-hover);
+            text-decoration: underline;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 0.85rem;
+            background: var(--accent);
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.1s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .login-button:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .login-button:active {
+            transform: translateY(0);
+        }
+
+        .signup-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .signup-link a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .signup-link a:hover {
+            color: var(--accent-hover);
+            text-decoration: underline;
+        }
+
+        .login-error-message {
+            color: #e74c3c;
+            font-size: 0.85rem;
+            margin-top: 0.3rem;
+            display: none;
+        }
+
+        .login-error-message.show {
+            display: block;
+        }
+
+        .login-success-message {
+            background: #27ae60;
+            color: #ffffff;
+            padding: 0.75rem;
+            border-radius: 6px;
+            margin-bottom: 1.5rem;
+            display: none;
+            text-align: center;
+        }
+
+        .login-success-message.show {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
         @media (max-width: 768px) {
             .nav-links {
                 gap: 1rem;
@@ -569,10 +764,79 @@
             .item-controls {
                 flex-wrap: wrap;
             }
+
+            .login-container {
+                padding: 2rem;
+                margin: 1rem;
+            }
+
+            .login-title {
+                font-size: 1.5rem;
+            }
+
+            .login-options {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.75rem;
+            }
         }
     </style>
 </head>
 <body>
+    <!-- Login Modal -->
+    <div class="login-modal show" id="loginModal">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="login-title">Fashion Hub</div>
+                <p class="login-subtitle">Sign in to your account</p>
+            </div>
+
+            <div class="login-success-message" id="loginSuccessMessage">
+                Login successful! Welcome back! 🎉
+            </div>
+
+            <form id="loginForm">
+                <div class="login-form-group">
+                    <label for="loginEmail" class="login-form-label">Email Address</label>
+                    <input 
+                        type="email" 
+                        id="loginEmail" 
+                        class="login-form-input" 
+                        placeholder="Enter your email"
+                        required
+                    >
+                    <div class="login-error-message" id="loginEmailError"></div>
+                </div>
+
+                <div class="login-form-group">
+                    <label for="loginPassword" class="login-form-label">Password</label>
+                    <input 
+                        type="password" 
+                        id="loginPassword" 
+                        class="login-form-input" 
+                        placeholder="Enter your password"
+                        required
+                    >
+                    <div class="login-error-message" id="loginPasswordError"></div>
+                </div>
+
+                <div class="login-options">
+                    <label class="remember-me">
+                        <input type="checkbox" id="rememberMe">
+                        <span>Remember me</span>
+                    </label>
+                    <button type="button" class="forgot-password" onclick="handleForgotPassword()">Forgot password?</button>
+                </div>
+
+                <button type="submit" class="login-button">Enter</button>
+            </form>
+
+            <div class="signup-link">
+                Don't have an account? <a onclick="handleSignUp()">Sign up here</a>
+            </div>
+        </div>
+    </div>
+
     <header>
         <nav>
             <div class="logo" onclick="showPage('shop')"> Fashion Hub</div>
@@ -807,10 +1071,111 @@
     </div>
 
     <script>
+        // ==================== Login Functionality ====================
+        const loginForm = document.getElementById('loginForm');
+        const loginEmailInput = document.getElementById('loginEmail');
+        const loginPasswordInput = document.getElementById('loginPassword');
+        const loginEmailError = document.getElementById('loginEmailError');
+        const loginPasswordError = document.getElementById('loginPasswordError');
+        const loginSuccessMessage = document.getElementById('loginSuccessMessage');
+        const loginModal = document.getElementById('loginModal');
+
+        function validateLoginEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        function clearLoginErrors() {
+            loginEmailError.classList.remove('show');
+            loginPasswordError.classList.remove('show');
+        }
+
+        loginEmailInput.addEventListener('blur', () => {
+            if (loginEmailInput.value && !validateLoginEmail(loginEmailInput.value)) {
+                loginEmailError.textContent = 'Please enter a valid email address';
+                loginEmailError.classList.add('show');
+            } else {
+                loginEmailError.classList.remove('show');
+            }
+        });
+
+        loginPasswordInput.addEventListener('blur', () => {
+            if (loginPasswordInput.value && loginPasswordInput.value.length < 6) {
+                loginPasswordError.textContent = 'Password must be at least 6 characters';
+                loginPasswordError.classList.add('show');
+            } else {
+                loginPasswordError.classList.remove('show');
+            }
+        });
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            clearLoginErrors();
+
+            const email = loginEmailInput.value.trim();
+            const password = loginPasswordInput.value;
+            let isValid = true;
+
+            // Validate email
+            if (!email) {
+                loginEmailError.textContent = 'Email is required';
+                loginEmailError.classList.add('show');
+                isValid = false;
+            } else if (!validateLoginEmail(email)) {
+                loginEmailError.textContent = 'Please enter a valid email address';
+                loginEmailError.classList.add('show');
+                isValid = false;
+            }
+
+            // Validate password
+            if (!password) {
+                loginPasswordError.textContent = 'Password is required';
+                loginPasswordError.classList.add('show');
+                isValid = false;
+            } else if (password.length < 6) {
+                loginPasswordError.textContent = 'Password must be at least 6 characters';
+                loginPasswordError.classList.add('show');
+                isValid = false;
+            }
+
+            // If valid, show success message and login
+            if (isValid) {
+                loginSuccessMessage.classList.add('show');
+                console.log('Login successful!');
+                console.log('Email:', email);
+                console.log('Remember me:', document.getElementById('rememberMe').checked);
+                
+                // Simulate login after 2 seconds
+                setTimeout(() => {
+                    loginModal.classList.remove('show');
+                    loginForm.reset();
+                    loginSuccessMessage.classList.remove('show');
+                }, 1500);
+            }
+        });
+
+        // Clear error on input focus
+        loginEmailInput.addEventListener('focus', () => {
+            loginEmailError.classList.remove('show');
+        });
+
+        loginPasswordInput.addEventListener('focus', () => {
+            loginPasswordError.classList.remove('show');
+        });
+
+        function handleForgotPassword() {
+            alert('Password reset feature coming soon! 🔄\n\nFor now, please contact support@fashionhub.com');
+        }
+
+        function handleSignUp() {
+            alert('Sign up feature coming soon! 📝\n\nFor now, use email: demo@example.com and password: demo123');
+        }
+
+        // ==================== Original Shop Functionality ====================
         const products = [
             { id: 1, name: 'Classic T-Shirt', price: 599, icon: '👕' },
             { id: 2, name: 'Denim Jeans', price: 1999, icon: '👖' },
-            { id: 3, name: 'SOMM    Dress', price: 2499, icon: '👗' },
+            { id: 3, name: 'Summer Dress', price: 2499, icon: '👗' },
             { id: 4, name: 'Leather Jacket', price: 3499, icon: '🧥' },
             { id: 5, name: 'Sneakers', price: 2999, icon: '👟' },
             { id: 6, name: 'Wool Sweater', price: 4999, icon: '🧶' },
